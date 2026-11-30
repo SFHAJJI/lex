@@ -653,6 +653,39 @@ SHOTS.push(
   ["r5x-fr-e07-examples--phone", "/fr/examples.html#heir", 390, 844, true, false, null, 6000],
   ["r5x-fr-p01-answer-wide--tall", "/fr/radar.html", 1366, 2400, false, false, `(() => { const asked = ${ASK("Mon assureur peut-il résilier mon contrat après un sinistre ?")}; setTimeout(() => { document.querySelector('[data-dock-wide-toggle]')?.click(); }, 20000); return asked; })()`, 32000],
 );
+// rc6 (30/11/2026): the next release at its revision address (candidate B t14b on 20261130a, 0 %; the pages are the same in A, B and
+// rc6p): the first screens before any question (the AI notice), the four answer states, the route inspector « Parcours » in fr and en,
+// the Examples in the inspector, the Explorer's « Utiliser comme réponse attendue », and the answer's link to the inspector.
+const RC6 = {
+  answer: "Quel est le taux de l'impôt sur les primes d'assurance au Luxembourg ?",
+  exception: "l'assureur peut résilier le contrat de façon unilatérale ?",
+  candidates: "c'est quoi une personne lésé",
+  notFound: "Quelle est la couleur réglementaire des boîtes aux lettres au Luxembourg ?",
+  en: "Can the insurer terminate the contract?",
+};
+const ROUTE_LINK = "(() => { const a = [...document.querySelectorAll('a')].find((x) => /route/.test(x.getAttribute('href') || '') && /trouvée|made/.test(x.textContent || '')); if (!a) return 'no link'; a.click(); return 'clicked'; })()";
+SHOTS.length = 0;
+SHOTS.push(
+  ["r6-fr-01-home--1366x768", "/fr/", 1366, 768, false, false, null, 7000],
+  ["r6-en-02-home--1366x768", "/en/", 1366, 768, false, false, null, 7000],
+  ["r6-fr-03-answer--tall", "/fr/radar.html", 1366, 3600, false, false, ASK(RC6.answer), 45000],
+  ["r6-fr-04-answer-with-exception--tall", "/fr/radar.html", 1366, 3600, false, false, ASK(RC6.exception), 45000],
+  ["r6-fr-05-candidates--tall", "/fr/radar.html", 1366, 3600, false, false, ASK(RC6.candidates), 45000],
+  ["r6-fr-06-not-found--tall", "/fr/radar.html", 1366, 3000, false, false, ASK(RC6.notFound), 45000],
+  ["r6-en-07-answer-with-exception--tall", "/en/radar.html", 1366, 3600, false, false, ASK(RC6.en), 45000],
+  ["r6-fr-08-answer-first-screen--1366x768", "/fr/radar.html", 1366, 768, false, false, ASK(RC6.exception), 45000],
+  ["r6-fr-09-route-empty--1366x768", "/fr/route.html", 1366, 768, false, false, null, 7000],
+  ["r6-en-10-route-empty--1366x768", "/en/route.html", 1366, 768, false, false, null, 7000],
+  ["r6-fr-11-route-from-answer--tall", "/fr/radar.html", 1366, 3000, false, false, ASK_LATE(RC6.exception, ROUTE_LINK, 40000), 52000],
+  ["r6-fr-12-route-from-answer--1366x768", "/fr/radar.html", 1366, 768, false, false, ASK_LATE(RC6.exception, ROUTE_LINK, 40000), 52000],
+  ["r6-fr-13-examples-in-inspector--1366x768", "/fr/examples.html", 1366, 768, false, false, null, 9000],
+  ["r6-fr-14-examples-in-inspector--tall", "/fr/examples.html", 1366, 3000, false, false, null, 9000],
+  ["r6-fr-15-explorer-expected-answer--1366x768", XP("loi-1997-07-27-n10/art_39"), 1366, 768, false, false, null, 10000],
+  ["r6-fr-16-results--tall", "/fr/results.html", 1366, 6000, false, false, null, 7000],
+  ["r6-fr-17-architecture--tall", "/fr/architecture.html", 1366, 9000, false, false, null, 7000],
+  ["r6-fr-18-route--phone", "/fr/route.html", 390, 844, true, false, null, 7000],
+  ["r6-fr-19-answer--phone", "/fr/radar.html", 390, 844, true, false, ASK(RC6.exception), 45000],
+);
 const settle =(ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 await mkdir(out, { recursive: true });
