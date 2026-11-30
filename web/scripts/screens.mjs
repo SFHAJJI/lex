@@ -753,6 +753,15 @@ SHOTS.push(
   ["k2-en-23-results--1366x768", "/en/results.html", 1366, 768, false, false, null, 9000],
   ["k2-fr-24-notheld--tall", "/fr/radar.html", 1366, 3000, false, true, ASK("Quelle est la couleur réglementaire des boîtes aux lettres au Luxembourg ?"), 45000],
 );
+// rc7g (30/11/2026): test 10 on Results; the law's words in yellow right after the outcome; a not found's closest passages first.
+SHOTS.length = 0;
+SHOTS.push(
+  ["k3-fr-01-results--1366x768", "/fr/results.html", 1366, 768, false, false, null, 9000],
+  ["k3-fr-02-notfound-habitation--tall", "/fr/radar.html", 1366, 3200, false, true, ASK("c'est quoi une assurance habitation"), 45000],
+  ["k3-fr-03-q2-yellow--tall", "/fr/radar.html", 1366, 3600, false, true, ASK(KT.q2), 45000],
+  ["k3-fr-04-architecture--1366x768", "/fr/architecture.html", 1366, 768, false, false, null, 9000],
+  ["k3-fr-05-notfound--phone", "/fr/radar.html", 390, 844, true, false, ASK("c'est quoi une assurance habitation"), 45000],
+);
 const settle =(ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 await mkdir(out, { recursive: true });
