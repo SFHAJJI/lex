@@ -680,7 +680,7 @@ SHOTS.push(
   ["r6-fr-12-route-from-answer--1366x768", "/fr/radar.html", 1366, 768, false, false, ASK_LATE(RC6.exception, ROUTE_LINK, 40000), 52000],
   ["r6-fr-13-examples-in-inspector--1366x768", "/fr/examples.html", 1366, 768, false, false, null, 9000],
   ["r6-fr-14-examples-in-inspector--tall", "/fr/examples.html", 1366, 3000, false, false, null, 9000],
-  ["r6-fr-15-explorer-expected-answer--1366x768", XP("loi-1997-07-27-n10/art_39"), 1366, 768, false, false, null, 10000],
+  ["r6-fr-15-explorer-expected-answer--1366x768", XP("loi-1997-07-27-n10/art_39"), 1366, 768, false, false, null, 25000],
   ["r6-fr-16-results--tall", "/fr/results.html", 1366, 6000, false, false, null, 7000],
   ["r6-fr-17-architecture--tall", "/fr/architecture.html", 1366, 9000, false, false, null, 7000],
   ["r6-fr-18-route--phone", "/fr/route.html", 390, 844, true, false, null, 7000],
