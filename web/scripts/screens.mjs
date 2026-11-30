@@ -686,7 +686,7 @@ SHOTS.push(
   ["r6-fr-18-route--phone", "/fr/route.html", 390, 844, true, false, null, 7000],
   ["r6-fr-19-answer--phone", "/fr/radar.html", 390, 844, true, false, ASK(RC6.exception), 45000],
 );
-// rc7a, then rc7b (30/11/2026): version A with the fixes after test 08 (rc7b: t14a4 on 20261130a, 0 %, with S3b), pages bb15a91: the dock widens on an answer and
+// rc7a, rc7b, then rc7p (30/11/2026): rc7p is the live engine t14a2 (22f70f75e9e85011) with the new pages 23dbb58 (dock head fix): the dock widens on an answer and
 // shows the route strip in place of the text fold; its full-screen mode; « Voir le parcours complet » opens the inspector on the same
 // answer (here in the same tab: the link's own click writes the one-time handoff, then the tab follows it instead of a new one).
 const ROUTE_LINK7 = "(() => { const a = document.querySelector('[data-dock-route-link] a'); if (!a) return 'no link'; a.removeAttribute('target'); a.click(); return 'clicked'; })()";
@@ -694,22 +694,22 @@ const FULLSCREEN7 = "(() => { const b = document.querySelector('[data-dock-fulls
 const STRIP7 = "(() => { const s = document.querySelector('[data-route-strip]'); if (!s) return 'no strip'; s.scrollIntoView({ block: 'center' }); return 'strip'; })()";
 SHOTS.length = 0;
 SHOTS.push(
-  ["r7b-fr-01-home--1366x768", "/fr/", 1366, 768, false, false, null, 7000],
-  ["r7b-fr-02-answer-first-screen--1366x768", "/fr/radar.html", 1366, 768, false, false, ASK(RC6.exception), 45000],
-  ["r7b-fr-03-answer-route-strip--1366x768", "/fr/radar.html", 1366, 768, false, false, ASK_LATE(RC6.exception, STRIP7, 40000), 46000],
-  ["r7b-fr-04-dock-fullscreen--1366x768", "/fr/radar.html", 1366, 768, false, false, ASK_LATE(RC6.exception, FULLSCREEN7, 40000), 46000],
-  ["r7b-fr-05-route-from-answer--1366x768", "/fr/radar.html", 1366, 768, false, false, ASK_LATE(RC6.exception, ROUTE_LINK7, 40000), 52000],
-  ["r7b-fr-06-route-from-answer--tall", "/fr/radar.html", 1366, 3000, false, true, ASK_LATE(RC6.exception, ROUTE_LINK7, 40000), 52000],
-  ["r7b-en-07-route-from-answer--1366x768", "/en/radar.html", 1366, 768, false, false, ASK_LATE(RC6.en, ROUTE_LINK7, 40000), 52000],
-  ["r7b-fr-08-answer--tall", "/fr/radar.html", 1366, 3600, false, true, ASK(RC6.answer), 45000],
-  ["r7b-fr-09-candidates--tall", "/fr/radar.html", 1366, 3600, false, true, ASK(RC6.candidates), 45000],
-  ["r7b-fr-10-not-found--tall", "/fr/radar.html", 1366, 3000, false, true, ASK(RC6.notFound), 45000],
-  ["r7b-en-11-answer-with-exception--tall", "/en/radar.html", 1366, 3600, false, true, ASK(RC6.en), 45000],
-  ["r7b-fr-12-route-empty--1366x768", "/fr/route.html", 1366, 768, false, false, null, 7000],
-  ["r7b-fr-13-examples-in-inspector--1366x768", "/fr/examples.html", 1366, 768, false, false, null, 9000],
-  ["r7b-fr-14-architecture--tall", "/fr/architecture.html", 1366, 9000, false, true, null, 7000],
-  ["r7b-fr-15-answer--phone", "/fr/radar.html", 390, 844, true, false, ASK(RC6.exception), 45000],
-  ["r7b-fr-16-route--phone", "/fr/route.html", 390, 844, true, false, null, 7000],
+  ["r7p-fr-01-home--1366x768", "/fr/", 1366, 768, false, false, null, 7000],
+  ["r7p-fr-02-answer-first-screen--1366x768", "/fr/radar.html", 1366, 768, false, false, ASK(RC6.exception), 45000],
+  ["r7p-fr-03-answer-route-strip--1366x768", "/fr/radar.html", 1366, 768, false, false, ASK_LATE(RC6.exception, STRIP7, 40000), 46000],
+  ["r7p-fr-04-dock-fullscreen--1366x768", "/fr/radar.html", 1366, 768, false, false, ASK_LATE(RC6.exception, FULLSCREEN7, 40000), 46000],
+  ["r7p-fr-05-route-from-answer--1366x768", "/fr/radar.html", 1366, 768, false, false, ASK_LATE(RC6.exception, ROUTE_LINK7, 40000), 52000],
+  ["r7p-fr-06-route-from-answer--tall", "/fr/radar.html", 1366, 3000, false, true, ASK_LATE(RC6.exception, ROUTE_LINK7, 40000), 52000],
+  ["r7p-en-07-route-from-answer--1366x768", "/en/radar.html", 1366, 768, false, false, ASK_LATE(RC6.en, ROUTE_LINK7, 40000), 52000],
+  ["r7p-fr-08-answer--tall", "/fr/radar.html", 1366, 3600, false, true, ASK(RC6.answer), 45000],
+  ["r7p-fr-09-candidates--tall", "/fr/radar.html", 1366, 3600, false, true, ASK(RC6.candidates), 45000],
+  ["r7p-fr-10-not-found--tall", "/fr/radar.html", 1366, 3000, false, true, ASK(RC6.notFound), 45000],
+  ["r7p-en-11-answer-with-exception--tall", "/en/radar.html", 1366, 3600, false, true, ASK(RC6.en), 45000],
+  ["r7p-fr-12-route-empty--1366x768", "/fr/route.html", 1366, 768, false, false, null, 7000],
+  ["r7p-fr-13-examples-in-inspector--1366x768", "/fr/examples.html", 1366, 768, false, false, null, 9000],
+  ["r7p-fr-14-architecture--tall", "/fr/architecture.html", 1366, 9000, false, true, null, 7000],
+  ["r7p-fr-15-answer--phone", "/fr/radar.html", 390, 844, true, false, ASK(RC6.exception), 45000],
+  ["r7p-fr-16-route--phone", "/fr/route.html", 390, 844, true, false, null, 7000],
 );
 const settle =(ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
