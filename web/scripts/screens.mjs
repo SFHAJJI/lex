@@ -714,6 +714,40 @@ SHOTS.push(
   ["r7d-fr-15-answer--phone", "/fr/radar.html", 390, 844, true, false, ASK(RC6.exception), 45000],
   ["r7d-fr-16-route--phone", "/fr/route.html", 390, 844, true, false, null, 7000],
 );
+// The tour (30/11/2026): the live site as a visitor who knows the field would click it: his three questions, the vague one, a German
+// one, the insurance words, the route tool from an answer, the Explorer, Results with test 09, Architecture, Examples, phone.
+const KT = {
+  q1: "c'est quoi une personne lésé",
+  q2: "l'assureur peut résilier le contrat de façon unilatérale ?",
+  q3: "délai de préavis pour résilier un contrat d'assurance",
+  vague: "Comment résilier mon contrat avant la fin ?",
+  de: "Kündigungsfrist?",
+  assure: "c'est quoi un assuré ?",
+  franchise: "c'est quoi la franchise en assurance ?",
+  en: "Can the insurer terminate the contract after a claim?",
+};
+SHOTS.length = 0;
+SHOTS.push(
+  ["kt-en-01-home--1366x768", "/", 1366, 768, false, false, null, 7000],
+  ["kt-fr-02-home--1366x768", "/fr/", 1366, 768, false, false, null, 7000],
+  ["kt-fr-03-q1--tall", "/fr/radar.html", 1366, 3600, false, true, ASK(KT.q1), 45000],
+  ["kt-fr-04-q1-route--tall", "/fr/radar.html", 1366, 3600, false, true, ASK_LATE(KT.q1, ROUTE_LINK7, 40000), 52000],
+  ["kt-fr-05-q2--tall", "/fr/radar.html", 1366, 3600, false, true, ASK(KT.q2), 45000],
+  ["kt-fr-06-q2-route--tall", "/fr/radar.html", 1366, 3600, false, true, ASK_LATE(KT.q2, ROUTE_LINK7, 40000), 52000],
+  ["kt-fr-07-q3--tall", "/fr/radar.html", 1366, 3600, false, true, ASK(KT.q3), 45000],
+  ["kt-fr-08-vague--1366x768", "/fr/radar.html", 1366, 768, false, false, ASK(KT.vague), 40000],
+  ["kt-de-09-kuendigungsfrist--1366x768", "/fr/radar.html", 1366, 768, false, false, ASK(KT.de), 40000],
+  ["kt-fr-10-assure--tall", "/fr/radar.html", 1366, 3000, false, true, ASK(KT.assure), 45000],
+  ["kt-fr-11-franchise--tall", "/fr/radar.html", 1366, 3000, false, true, ASK(KT.franchise), 45000],
+  ["kt-en-12-answer--tall", "/en/radar.html", 1366, 3600, false, true, ASK(KT.en), 45000],
+  ["kt-fr-13-route-menu--tall", "/fr/route.html", 1366, 3000, false, true, null, 9000],
+  ["kt-fr-14-explorer-art39--tall", XP("loi-1997-07-27-n10/art_39"), 1366, 3000, false, true, null, 25000],
+  ["kt-fr-15-results--tall", "/fr/results.html", 1366, 9000, false, true, null, 9000],
+  ["kt-en-16-results--tall", "/en/results.html", 1366, 9000, false, true, null, 9000],
+  ["kt-fr-17-architecture--tall", "/fr/architecture.html", 1366, 9000, false, true, null, 9000],
+  ["kt-fr-18-examples--tall", "/fr/examples.html", 1366, 6000, false, true, null, 9000],
+  ["kt-fr-19-q1--phone", "/fr/radar.html", 390, 844, true, false, ASK(KT.q1), 45000],
+);
 const settle =(ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 await mkdir(out, { recursive: true });
