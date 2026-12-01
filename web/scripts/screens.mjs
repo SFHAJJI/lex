@@ -762,7 +762,7 @@ SHOTS.push(
   ["k3-fr-04-architecture--1366x768", "/fr/architecture.html", 1366, 768, false, false, null, 9000],
   ["k3-fr-05-notfound--phone", "/fr/radar.html", 390, 844, true, false, ASK("c'est quoi une assurance habitation"), 45000],
 );
-// rc8b (01/12/2026, after rc8a: the panel fixed on real answers, the engine rid of scripted examples): release v4: the new answer shapes (carte, liste des cas, chronologie, historique), the new route tool,
+// rc8c (01/12/2026, after rc8b: engine round 4, a map needs a rule in two regimes; Explorer lines; dates dd/mm/yyyy): release v4: the new answer shapes (carte, liste des cas, chronologie, historique), the new route tool,
 // the Explorer's legal-effect layers, Architecture, Results, Examples; English and a phone.
 SHOTS.length = 0;
 SHOTS.push(
@@ -781,6 +781,8 @@ SHOTS.push(
   ["k4-fr-13-examples--tall", "/fr/examples.html", 1366, 4000, false, false, null, 9000],
   ["k4-en-14-carte-deductible--tall", "/en/radar.html", 1366, 3600, false, true, ASK("What does the law say about the deductible in insurance?"), 50000],
   ["k4-fr-15-carte--phone", "/fr/radar.html", 390, 844, true, false, ASK("Que dit la loi sur la franchise en assurance ?"), 50000],
+  ["k4-fr-16-carte-auto--tall", "/fr/radar.html", 1366, 3600, false, true, ASK("Je roule au Luxembourg avec une voiture immatriculée ici : quelle assurance est obligatoire, et qui doit la souscrire ?"), 50000],
+  ["k4-fr-17-preavis--tall", "/fr/radar.html", 1366, 3600, false, true, ASK("Quel est le délai de préavis si mon employeur me licencie ?"), 50000],
 );
 const settle =(ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
