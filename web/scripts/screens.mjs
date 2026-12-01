@@ -762,6 +762,26 @@ SHOTS.push(
   ["k3-fr-04-architecture--1366x768", "/fr/architecture.html", 1366, 768, false, false, null, 9000],
   ["k3-fr-05-notfound--phone", "/fr/radar.html", 390, 844, true, false, ASK("c'est quoi une assurance habitation"), 45000],
 );
+// rc8a (01/12/2026): release v4: the new answer shapes (carte, liste des cas, chronologie, historique), the new route tool,
+// the Explorer's legal-effect layers, Architecture, Results, Examples; English and a phone.
+SHOTS.length = 0;
+SHOTS.push(
+  ["k4-fr-01-home--1366x768", "/fr/", 1366, 768, false, false, null, 9000],
+  ["k4-fr-02-carte-franchise--tall", "/fr/radar.html", 1366, 3600, false, true, ASK("Que dit la loi sur la franchise en assurance ?"), 50000],
+  ["k4-fr-03-cases-resiliation--tall", "/fr/radar.html", 1366, 3600, false, true, ASK("l'assureur peut résilier le contrat de façon unilatérale ?"), 50000],
+  ["k4-fr-04-timeline-prime--tall", "/fr/radar.html", 1366, 3600, false, true, ASK("Que se passe-t-il si je ne paie pas ma prime d'assurance ?"), 50000],
+  ["k4-fr-05-history-art20--tall", "/fr/radar.html", 1366, 3000, false, true, ASK("Quand l'article 20 de la loi sur le contrat d'assurance a-t-il été modifié ?"), 50000],
+  ["k4-fr-06-route-example--1366x768", "/fr/route.html#exemple-heir", 1366, 768, false, false, null, 12000],
+  ["k4-fr-07-route-example--tall", "/fr/route.html#exemple-heir", 1366, 3600, false, false, null, 12000],
+  ["k4-fr-08-explorer-art3--tall", "/fr/explorer.html#loi-1997-07-27-n10/art_3", 1366, 2600, false, false, null, 12000],
+  ["k4-fr-09-explorer-art39--1366x768", "/fr/explorer.html#loi-1997-07-27-n10/art_39", 1366, 768, false, false, null, 12000],
+  ["k4-fr-10-architecture--1366x768", "/fr/architecture.html", 1366, 768, false, false, null, 9000],
+  ["k4-fr-11-architecture--tall", "/fr/architecture.html", 1366, 4000, false, false, null, 9000],
+  ["k4-fr-12-results--1366x768", "/fr/results.html", 1366, 768, false, false, null, 9000],
+  ["k4-fr-13-examples--tall", "/fr/examples.html", 1366, 4000, false, false, null, 9000],
+  ["k4-en-14-carte-deductible--tall", "/en/radar.html", 1366, 3600, false, true, ASK("What does the law say about the deductible in insurance?"), 50000],
+  ["k4-fr-15-carte--phone", "/fr/radar.html", 390, 844, true, false, ASK("Que dit la loi sur la franchise en assurance ?"), 50000],
+);
 const settle =(ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 await mkdir(out, { recursive: true });
