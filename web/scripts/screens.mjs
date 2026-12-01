@@ -762,7 +762,7 @@ SHOTS.push(
   ["k3-fr-04-architecture--1366x768", "/fr/architecture.html", 1366, 768, false, false, null, 9000],
   ["k3-fr-05-notfound--phone", "/fr/radar.html", 390, 844, true, false, ASK("c'est quoi une assurance habitation"), 45000],
 );
-// rc8c (01/12/2026, after rc8b: engine round 4, a map needs a rule in two regimes; Explorer lines; dates dd/mm/yyyy): release v4: the new answer shapes (carte, liste des cas, chronologie, historique), the new route tool,
+// rc8f (01/12/2026: engine rounds 4-6, two independent reviews; only verified labels; Explorer lines; dates dd/mm/yyyy): release v4: the new answer shapes (carte, liste des cas, chronologie, historique), the new route tool,
 // the Explorer's legal-effect layers, Architecture, Results, Examples; English and a phone.
 SHOTS.length = 0;
 SHOTS.push(
