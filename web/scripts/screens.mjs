@@ -762,7 +762,7 @@ SHOTS.push(
   ["k3-fr-04-architecture--1366x768", "/fr/architecture.html", 1366, 768, false, false, null, 9000],
   ["k3-fr-05-notfound--phone", "/fr/radar.html", 390, 844, true, false, ASK("c'est quoi une assurance habitation"), 45000],
 );
-// rc8a (01/12/2026): release v4: the new answer shapes (carte, liste des cas, chronologie, historique), the new route tool,
+// rc8b (01/12/2026, after rc8a: the panel fixed on real answers, the engine rid of scripted examples): release v4: the new answer shapes (carte, liste des cas, chronologie, historique), the new route tool,
 // the Explorer's legal-effect layers, Architecture, Results, Examples; English and a phone.
 SHOTS.length = 0;
 SHOTS.push(
